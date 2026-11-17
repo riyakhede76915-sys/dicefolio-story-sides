@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- `src/lib/sections.ts` is the single face→chapter map; the 3D dice, nav and roll result all read it, so faces and pages can never drift apart.
+- Roll logic lives in `src/lib/dice.ts` (pure, tested in `dice.test.ts`); the landed section is read from the die's final orientation, not from the random pick.
+- The R3F dice scene is lazy-loaded behind `<ClientOnly>` on `/` so the page text still server-renders.
+- My Work projects live in `src/data/projects.ts`; null/empty fields render as marked placeholders.
