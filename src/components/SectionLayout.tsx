@@ -101,16 +101,45 @@ export function SectionLayout({ face, headline, children, hideChapterLinks }: Pr
   );
 }
 
-export function pageHead(title: string, description: string) {
-  const full = `${title} — Dicefolio · Riya Khede`;
+export const SITE_URL = "https://dicefolio-story-sides.lovable.app";
+
+export function pageHead(path: string, title: string, description: string, extraScripts: { type: string; children: string }[] = []) {
+  const url = `${SITE_URL}${path}`;
   return {
     meta: [
-      { title: full },
+      { title },
       { name: "description", content: description },
-      { property: "og:title", content: full },
+      { property: "og:title", content: title },
       { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
+      { property: "og:url", content: url },
+      { property: "og:type", content: "profile" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
     ],
+    links: [{ rel: "canonical", href: url }],
+    scripts: extraScripts,
+  };
+}
+
+/** Schema.org Person + ProfilePage (only facts stated on the site). */
+export function profileJsonLd(path: string) {
+  return {
+    type: "application/ld+json",
+    children: JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      url: `${SITE_URL}${path}`,
+      mainEntity: {
+        "@type": "Person",
+        name: "Riya Khede",
+        jobTitle: "Public Relations student",
+        email: "mailto:riyakhede522399@gmail.com",
+        sameAs: ["https://www.linkedin.com/in/riya-khede-2032212a7"],
+        alumniOf: "PIMR Indore",
+        affiliation: { "@type": "CollegeOrUniversity", name: "Xavier Institute of Communications" },
+        knowsAbout: ["Public Relations", "Corporate Communication", "Media Relations", "Brand Communication", "Strategic Communication", "Storytelling"],
+      },
+    }),
   };
 }

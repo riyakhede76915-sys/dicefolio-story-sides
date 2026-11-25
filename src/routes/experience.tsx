@@ -3,10 +3,7 @@ import { SectionLayout, pageHead } from "@/components/SectionLayout";
 
 export const Route = createFileRoute("/experience")({
   head: () =>
-    pageHead(
-      "Experience",
-      "Internships at Archer Public Relations and Skillgenic, plus festivals, hosting, certifications and skills — Riya Khede's experience.",
-    ),
+    pageHead("/experience", "Experience | PR & Media Relations Internships — Riya Khede", "PR internship at Archer Public Relations and social media internship at Skillgenic: media relations, press releases and brand communication experience."),
   component: Experience,
 });
 

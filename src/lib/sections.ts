@@ -17,7 +17,7 @@ export const SECTIONS: readonly Section[] = [
   { face: 2, slug: "about", path: "/about", title: "About Me", colorName: "Butter Yellow", hex: "#F5E8B8" },
   { face: 3, slug: "education", path: "/education", title: "Education", colorName: "Sage Green", hex: "#DCE9D7" },
   { face: 4, slug: "experience", path: "/experience", title: "Experience", colorName: "Powder Blue", hex: "#D8E8F5" },
-  { face: 5, slug: "work", path: "/work", title: "My Work", colorName: "Lavender", hex: "#E7DDF3" },
+  { face: 5, slug: "work", path: "/work", title: "Additional Experience & Activities", colorName: "Lavender", hex: "#E7DDF3" },
   { face: 6, slug: "contact", path: "/contact", title: "Contact", colorName: "Soft Peach", hex: "#F5DFCC" },
 ];
 

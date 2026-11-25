@@ -1,8 +1,9 @@
 import { createFileRoute, ClientOnly, Link, useNavigate } from "@tanstack/react-router";
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
-import { Dices } from "lucide-react";
+import { Dices, Volume2, VolumeX } from "lucide-react";
 import { DieFace } from "@/components/DieFace";
-import { SiteHeader } from "@/components/SectionLayout";
+import { SiteHeader, pageHead, profileJsonLd } from "@/components/SectionLayout";
+import { playRollSound, speakNumber, stopSpeech } from "@/lib/sound";
 import { randomFace, rollTarget } from "@/lib/dice";
 import { FACE_BG, SECTIONS, sectionForFace, type FaceNumber } from "@/lib/sections";
 import type { RollRequest } from "@/components/dice/DiceScene";
@@ -13,23 +14,13 @@ const DiceScene = lazy(() => import("@/components/dice/DiceScene"));
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { roll?: number } =>
     search["roll"] ? { roll: 1 } : {},
-  head: () => ({
-    meta: [
-      { title: "Dicefolio — Every side has a story · Riya Khede" },
-      {
-        name: "description",
-        content:
-          "Six sides. Six chapters. One creative journey. Roll the dice to explore the portfolio of Riya Khede.",
-      },
-      { property: "og:title", content: "Dicefolio — Every side has a story" },
-      {
-        property: "og:description",
-        content: "Six sides. Six chapters. One creative journey. Roll the dice and discover Riya Khede's story.",
-      },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary_large_image" },
-    ],
-  }),
+  head: () =>
+    pageHead(
+      "/",
+      "Personal Portfolio | Journalism, Public Relations & Corporate Communication",
+      "Explore the portfolio of a Journalism graduate pursuing PGDM in Public Relations and Corporate Communication at XIC, with interests in storytelling, media relations and brand communication.",
+      [profileJsonLd("/")],
+    ),
   component: Home,
 });
 
@@ -53,6 +44,22 @@ function Home() {
   const rollId = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
+  const [soundOn, setSoundOn] = useState(true);
+  const soundRef = useRef(true);
+  useEffect(() => {
+    if (localStorage.getItem("dicefolio-sound") === "off") {
+      soundRef.current = false;
+      setSoundOn(false);
+    }
+  }, []);
+  const toggleSound = () => {
+    const next = !soundRef.current;
+    soundRef.current = next;
+    setSoundOn(next);
+    localStorage.setItem("dicefolio-sound", next ? "on" : "off");
+    if (!next) stopSpeech();
+  };
+
   const tumbling = useRef(false);
   const startRoll = useCallback(() => {
     if (tumbling.current) return;
@@ -60,6 +67,8 @@ function Home() {
     if (timer.current) clearTimeout(timer.current);
     setResult(null);
     setRolling(true);
+    stopSpeech();
+    if (soundRef.current) playRollSound();
     const pick = () => (Math.random() < 0.5 ? 1 : 2) * (Math.random() < 0.5 ? -1 : 1);
     rollId.current += 1;
     setRoll({
@@ -72,6 +81,7 @@ function Home() {
     (face: FaceNumber) => {
       tumbling.current = false;
       setResult(face);
+      if (soundRef.current) speakNumber(face);
       timer.current = setTimeout(() => {
         navigate({ to: sectionForFace(face).path });
       }, NAVIGATE_DELAY);
@@ -144,6 +154,15 @@ function Home() {
               </ClientOnly>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={toggleSound}
+            aria-pressed={soundOn}
+            className="mt-1 inline-flex items-center gap-2 rounded-full border border-ink/20 px-4 py-1.5 text-xs transition-colors hover:bg-ink/5"
+          >
+            {soundOn ? <Volume2 className="size-4" /> : <VolumeX className="size-4" />}
+            Sound {soundOn ? "on" : "off"}
+          </button>
           <div className="mt-2 flex flex-col items-center gap-4 lg:hidden">
             <RollButton onClick={startRoll} disabled={rolling && !result} />
             <ResultLine landed={landed} rolling={rolling} />

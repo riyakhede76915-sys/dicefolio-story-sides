@@ -3,10 +3,7 @@ import { SectionLayout, pageHead } from "@/components/SectionLayout";
 
 export const Route = createFileRoute("/education")({
   head: () =>
-    pageHead(
-      "Education",
-      "Riya Khede's education: PGDM at XIC, BA in Journalism and Mass Communication at PIMR Indore, and schooling at St. Raphael's, Indore.",
-    ),
+    pageHead("/education", "Education | Journalism & PGDM in Public Relations — Riya Khede", "Riya Khede’s education: PGDM in Public Relations and Corporate Communication at XIC, BA in Journalism and Mass Communication at PIMR Indore, and schooling in Indore."),
   component: Education,
 });
 

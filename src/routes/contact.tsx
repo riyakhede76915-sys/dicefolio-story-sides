@@ -4,10 +4,7 @@ import { SectionLayout, pageHead } from "@/components/SectionLayout";
 
 export const Route = createFileRoute("/contact")({
   head: () =>
-    pageHead(
-      "Contact",
-      "Have an opportunity, a creative idea or a story worth discussing? Get in touch with Riya Khede by email, phone or LinkedIn.",
-    ),
+    pageHead("/contact", "Contact | Riya Khede, Aspiring PR Professional", "Get in touch with Riya Khede about Public Relations, brand communication and content strategy opportunities — by email, phone or LinkedIn."),
   component: Contact,
 });
 

@@ -34,4 +34,5 @@ use the editor.
 - `src/lib/sections.ts` is the single face→chapter map; the 3D dice, nav and roll result all read it, so faces and pages can never drift apart.
 - Roll logic lives in `src/lib/dice.ts` (pure, tested in `dice.test.ts`); the landed section is read from the die's final orientation, not from the random pick.
 - The R3F dice scene is lazy-loaded behind `<ClientOnly>` on `/` so the page text still server-renders.
-- My Work projects live in `src/data/projects.ts`; null/empty fields render as marked placeholders.
+- Face 5 (/work) lists activities from `src/data/activities.ts`; `year: null` hides the date rather than inventing one.
+- Dice sound and speech live in `src/lib/sound.ts` (Web Audio + speechSynthesis, triggered only by a roll); SEO head comes from `pageHead()` in SectionLayout with canonical on the live URL.

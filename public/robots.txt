@@ -12,3 +12,5 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Sitemap: https://dicefolio-story-sides.lovable.app/sitemap.xml
