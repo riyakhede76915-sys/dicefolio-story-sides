@@ -24,15 +24,6 @@ const roles = [
   },
 ];
 
-const beyond = [
-  "Managed marketing at Prestige International Film Festival (2022–2023).",
-  "Volunteered at Social Media Conclave, DAVV, Indore (2022).",
-  "Hosted a news bulletin.",
-  "Managed art direction for a short film.",
-  "Hosted a Hindi debate competition at school.",
-  "Participated in interschool Spell Bee competitions.",
-];
-
 const certifications = [
   "Event Management Certification Course — affiliated with PIMR",
   "Introduction to Advertising — upGrad",
@@ -61,20 +52,6 @@ function Experience() {
           </article>
         ))}
       </div>
-
-      <section className="mt-20 grid gap-10 lg:grid-cols-[1fr_1.6fr]">
-        <h2 className="text-4xl sm:text-5xl">
-          Beyond the <em>Job Description</em>
-        </h2>
-        <ul className="divide-y divide-ink/10 border-y border-ink/10">
-          {beyond.map((b, i) => (
-            <li key={b} className="flex gap-6 py-4 text-lg">
-              <span className="w-6 shrink-0 font-serif text-muted-foreground">{String(i + 1).padStart(2, "0")}</span>
-              {b}
-            </li>
-          ))}
-        </ul>
-      </section>
 
       <section className="mt-20 grid gap-12 md:grid-cols-2">
         <div>

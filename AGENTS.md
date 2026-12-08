@@ -36,3 +36,4 @@ use the editor.
 - The R3F dice scene is lazy-loaded behind `<ClientOnly>` on `/` so the page text still server-renders.
 - Face 5 (/work) lists activities from `src/data/activities.ts`; `year: null` hides the date rather than inventing one.
 - Dice sound and speech live in `src/lib/sound.ts` (Web Audio + speechSynthesis, triggered only by a roll); SEO head comes from `pageHead()` in SectionLayout with canonical on the live URL.
+- Project PDFs use unchanged same-origin asset links for open/download and lazy page-image previews in an accessible dialog; this avoids PDF iframe limitations on mobile and keeps large documents out of initial page loads.

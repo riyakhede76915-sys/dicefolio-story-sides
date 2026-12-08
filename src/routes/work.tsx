@@ -1,6 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SectionLayout, pageHead } from "@/components/SectionLayout";
 import { ACTIVITIES } from "@/data/activities";
+import { HaierProject } from "@/components/HaierProject";
 
 export const Route = createFileRoute("/work")({
   head: () =>
@@ -28,6 +29,7 @@ function Work() {
           </li>
         ))}
       </ol>
+      <HaierProject />
     </SectionLayout>
   );
 }
