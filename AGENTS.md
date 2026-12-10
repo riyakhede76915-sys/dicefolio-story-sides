@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 
+- Use Vite's relative base (`./`), Start's SPA index shell, and browser hash history with client-rendered routes; fragments are unavailable to SSR, so this avoids hydration mismatches on static-host chapter refreshes.
 - `src/lib/sections.ts` is the single face→chapter map; the 3D dice, nav and roll result all read it, so faces and pages can never drift apart.
 - Roll logic lives in `src/lib/dice.ts` (pure, tested in `dice.test.ts`); the landed section is read from the die's final orientation, not from the random pick.
 - The R3F dice scene is lazy-loaded behind `<ClientOnly>` on `/` so the page text still server-renders.
